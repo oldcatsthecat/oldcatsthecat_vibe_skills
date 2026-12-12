@@ -1,0 +1,4 @@
+interface:
+  display_name: "前端批注与调整"
+  short_description: "在当前工作树分轮收集批注、修改和验收界面，每轮本地提交，按需汇总提 PR"
+  default_prompt: "使用 $frontend-ui-adjust 在当前工作树打开本地前端，分轮收集批注并修改，验收后每轮本地提交。"

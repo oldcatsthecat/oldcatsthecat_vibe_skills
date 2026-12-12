@@ -1,0 +1,8 @@
+# Local acceptance and PR delivery
+
+The implementation chat owns final delivery. Ticket workers report evidence to it and never publish independently.
+
+1. Match the actual candidate to the spec and authorized tickets. Apply the [evidence rules](../sync-dev/task.md) to reviews and tests. Cover integrated interactions for parallel work. Record commands, results, candidate SHA and pending checks. Reconcile existing commits before committing any remaining scoped changes. Inspect the exact proposed diff and preserve unrelated staged and unstaged work. Stop if it cannot be separated safely. Required local checks must pass before publication. Keep later environment acceptance separate.
+2. If delivery is local only, report the commits, review, acceptance evidence and remaining work, then stop.
+3. With explicit push and PR authorization, run [sync-dev](../sync-dev/SKILL.md) in pre-PR mode on the final branch. Verify the repository, source, target and candidate SHA. Stop on failed verification or unresolved conflicts. If the base or candidate changed, review the final diff and rerun affected checks before pushing. Update the recorded evidence. Follow the project's PR instructions and provider skill. Check for an existing matching PR before creating one. Push only the authorized development branch. Submit or update the PR after local acceptance, with scope, evidence, unrun checks and risks. For Gitee use `gitee-pr`, the project's explicit base and `--draft=false` when required. Never merge or deploy as part of this workflow.
+4. Verify the remote PR state, branches and head SHA. Report its link, commits, checks and outstanding acceptance. If publication fails, preserve local commits, report what reached the remote and reconcile before retrying.
